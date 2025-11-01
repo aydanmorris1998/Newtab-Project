@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Website</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!-- Favourites Bar -->
+<div class="favourites-bar">
+    <div class="favourites-container">
+        <a href="https://gmail.com" target="_blank" class="fav-link" title="Gmail">
+            <img src="https://www.gstatic.com/images/branding/product/1x/gmail_2020q4_16dp.png" alt="Gmail" class="fav-icon">
+            <span class="fav-label">Gmail</span>
+        </a>
+        <a href="https://calendar.google.com" target="_blank" class="fav-link" title="Google Calendar">
+            <img src="https://www.gstatic.com/images/branding/product/1x/calendar_2020q4_16dp.png" alt="Calendar" class="fav-icon">
+            <span class="fav-label">Calendar</span>
+        </a>
+        <a href="https://drive.google.com" target="_blank" class="fav-link" title="Google Drive">
+            <img src="https://www.gstatic.com/images/branding/product/1x/drive_2020q4_16dp.png" alt="Drive" class="fav-icon">
+            <span class="fav-label">Drive</span>
+        </a>
+        <a href="https://docs.google.com" target="_blank" class="fav-link" title="Google Docs">
+            <img src="https://www.gstatic.com/images/branding/product/1x/docs_2020q4_16dp.png" alt="Docs" class="fav-icon">
+            <span class="fav-label">Docs</span>
+        </a>
+        <a href="https://sheets.google.com" target="_blank" class="fav-link" title="Google Sheets">
+            <img src="https://www.gstatic.com/images/branding/product/1x/sheets_2020q4_16dp.png" alt="Sheets" class="fav-icon">
+            <span class="fav-label">Sheets</span>
+        </a>
+        <a href="https://github.com" target="_blank" class="fav-link" title="GitHub">
+            <img src="https://github.githubassets.com/favicons/favicon-dark.svg" alt="GitHub" class="fav-icon">
+            <span class="fav-label">GitHub</span>
+        </a>
+    </div>
+</div>
+
+
+    <!-- Clock in top right -->
+    <div class="clock-container">
+        <div id="clock">00:00:00</div>
+    </div>
+<!-- Weather Widget -->
+<div class="weather-container">
+    <div class="weather-widget">
+        <div class="weather-location" id="weatherLocation">Loading...</div>
+        <div class="weather-temp" id="weatherTemp">--°C</div>
+        <div class="weather-description" id="weatherDescription">--</div>
+        <div class="weather-details">
+            <div class="weather-detail">
+                <span class="detail-label">💧</span>
+                <span id="weatherHumidity">--%</span>
+            </div>
+            <div class="weather-detail">
+                <span class="detail-label">💨</span>
+                <span id="weatherWind">-- m/s</span>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- Theme toggle button -->
+    <button class="theme-toggle" id="themeToggle">🌙 Dark Mode</button>
+
+    <!-- Confetti toggle checkbox -->
+    <div class="confetti-toggle">
+        <input type="checkbox" id="confettiToggle" checked>
+        <label for="confettiToggle">Confetti</label>
+    </div>
+
+    <!-- Pomodoro Timer -->
+    <div class="pomodoro-container">
+        <div class="pomodoro-timer">
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div class="timer-controls">
+                <button class="timer-btn" id="startBtn">Start</button>
+                <button class="timer-btn" id="pauseBtn">Pause</button>
+                <button class="timer-btn" id="resetBtn">Reset</button>
+            </div>
+            <div class="timer-settings">
+                <label for="workTime">Duration:</label>
+                <input type="number" id="workTime" min="1" max="60" value="25">
+                <span class="timer-unit">min</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Central text box with typing animation -->
+    <div class="container">
+        <div class="greeting-box">
+            <p id="greeting"></p>
+            <span class="cursor">|</span>
+        </div>
+    </div>
+
+    <!-- Google Search Bar -->
+    <div class="search-container">
+        <form class="search-bar" id="searchForm">
+            <input 
+                type="text" 
+                id="searchInput" 
+                class="search-input" 
+                placeholder="Search Google..." 
+                autocomplete="off"
+            >
+            <button type="submit" class="search-btn">Search</button>
+        </form>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+        <button class="nav-tab active" data-tab="active-tasks">Active Tasks</button>
+        <button class="nav-tab" data-tab="completed-tasks">Completed</button>
+    </div>
+
+    <!-- Active Tasks Section -->
+    <div id="active-tasks" class="tab-content active">
+        <div class="todo-section">
+            <h2>My To-Do List</h2>
+            <form id="todoForm" class="todo-form">
+                <input type="text" id="todoInput" placeholder="Add a new task..." required>
+                <button type="submit">+ Add Task</button>
+            </form>
+            <ul id="todoList" class="todo-list"></ul>
+        </div>
+    </div>
+
+    <!-- Completed Tasks Section -->
+    <div id="completed-tasks" class="tab-content">
+        <div class="todo-section">
+            <h2>Completed Tasks</h2>
+            <div id="completedTasksContainer" class="completed-tasks-container">
+                <p class="no-completed">No completed tasks yet. Complete some tasks to see them here!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Falling Emoji Container -->
+    <div id="emojiContainer" class="emoji-container"></div>
+
+    <!-- JavaScript files - ORDER MATTERS! -->
+    <script src="js/confetti.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/clock.js"></script>
+    <script src="js/typewriter.js"></script>
+    <script src="js/todo.js"></script>
+    <script src="js/pomodoro.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/weather.js"></script>
+</body>
+</html>
